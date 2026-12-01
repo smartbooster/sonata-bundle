@@ -23,3 +23,19 @@ This section list all the changes that are considered BC Break and will node cod
 ### Templates
 
 - Remove `timeline_history_field.html.twig`, use `show_history_field.html.twig` instead
+
+### Front / Tailwind
+
+The bundle now requires **Tailwind CSS 4** (it was Tailwind 3). Tailwind 4 has a CSS-first configuration, and `@apply` only works in CSS files processed with your Tailwind theme (not in Sass files).
+
+- Follow the new [Tailwind installation steps](docs/tailwind.md): upgrade `tailwindcss` to `^4`, add `@tailwindcss/postcss`, remove `autoprefixer`
+- Remove `tailwind.config.js` and move its content into a plain CSS file (`@theme`, `@plugin`, `@source`)
+  - `content` becomes `@source`
+  - `safelist` becomes `@source inline(...)`
+  - `important: '.sb-tailwind'` becomes `.sb-tailwind { @tailwind utilities; }`
+  - `corePlugins.preflight: false` becomes importing only `tailwindcss/theme.css`
+- In your `postcss.config.js` replace the `tailwindcss` and `autoprefixer` plugins by `@tailwindcss/postcss`
+- Replace `theme(colors.blue.600)` by `var(--color-blue-600)` and remove `@tailwind base|components|utilities` from your SCSS
+- The Tailwind styles (`.sb-tailwind`, `.sb-documentation`, `.sb-history-comment`, `.container-*`) moved from the SCSS files `_tailwind.scss` / `_documentation.scss` to `assets/styles/sb-tailwind.css` (plain CSS, still based on `@apply`). Tailwind 4 needs it to be processed with your theme, so import it from your `tailwind.css`: `@import "../../../vendor/smartbooster/sonata-bundle/assets/styles/sb-tailwind.css";`
+- Templates now use the Tailwind 4 utilities names: `shadow` => `shadow-sm`, `rounded` => `rounded-sm`, `!text-xs` => `text-xs!`. Check your own overrides of those templates
+- Check the official [Tailwind 4 upgrade guide](https://tailwindcss.com/docs/upgrade-guide) for the classes used in your own templates (the `npx @tailwindcss/upgrade` tool can help)

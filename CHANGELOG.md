@@ -5,6 +5,11 @@ CHANGELOG
 - Upgrade PHPUnit from 11.5 to **12.2** (`@dataProvider` annotations replaced by `#[DataProvider]` attributes in tests)
 - Test `config/packages/doctrine.yaml` made compliant with Doctrine ORM 3 (removed `auto_generate_proxy_classes` and the `when@test` DBAL `use_savepoints` config)
 
+### BC BREAK
+- Upgrade from Tailwind CSS 3 to **Tailwind CSS 4**, see [UPGRADE-3.0.md](UPGRADE-3.0.md#front--tailwind) and [docs/tailwind.md](docs/tailwind.md)
+  - `assets/styles/_tailwind.scss` and the `.sb-documentation` part of `_documentation.scss` moved to `assets/styles/sb-tailwind.css`, to be imported from your `tailwind.css`
+  - Tailwind utilities renamed in templates (`shadow-sm`, `rounded-sm`, `text-xs!`, `lg:block!`, ...)
+
 ## v2.14.0 - (2026-10-16)
 ### Changed
 - `HealthCheckController::getJsVulnerabilities` switch front package manager to audit javacscript CVE from yarn to npm.

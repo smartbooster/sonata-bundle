@@ -7,114 +7,128 @@ So to used thoses templates you must enable tailwind on your project.
 
 ## Tailwind installation steps
 
+This bundle requires **Tailwind CSS 4** (CSS-first configuration, there is no more `tailwind.config.js`).
+If you come from Tailwind 3, check the [UPGRADE-3.0.md](../UPGRADE-3.0.md) file.
+
 - Add front packages :
 ```bash
-yarn add tailwindcss@^3.2.4 @tailwindcss/typography@^0.5.13 
-yarn add --dev autoprefixer@^10.4.13 postcss@^8.4.19 postcss-loader@^7.0.2
+yarn add tailwindcss@^4 @tailwindcss/typography@^0.5.16
+yarn add --dev @tailwindcss/postcss@^4 postcss@^8.4.19 postcss-loader@^7.0.2
 ```
+`autoprefixer` is no longer needed, Tailwind 4 handles vendor prefixes itself.
 
 - Add the following file `postcss.config.js` at the root of your project
 ```js
 module.exports = {
   plugins: {
-    tailwindcss: {},
-    autoprefixer: {},
+    '@tailwindcss/postcss': {},
   }
 };
 ```
 
-- Add the following file `tailwind.config.js` at the root of your project
-```js
-/** @type {import('tailwindcss').Config} */
-module.exports = {
-  content: [
-    'templates/**/*.html.twig',
-    'vendor/smartbooster/sonata-bundle/templates/**/*.html.twig',
-  ],
-  theme: {
-    extend: {
-      colors: {
-        primary: {
-          transparent: 'var(--primary-transparent)',
-          lighter: 'var(--primary-lighter)',
-          light: 'var(--primary-light)',
-          DEFAULT: 'var(--primary-default)',
-          dark: 'var(--primary-dark)',
-          darker: 'var(--primary-darker)'
-        },
-        neutral: {
-          transparent: 'var(--neutral-transparent)',
-          lighter: 'var(--neutral-lighter)',
-          light: 'var(--neutral-light)',
-          DEFAULT: 'var(--neutral-default)',
-          dark: 'var(--neutral-dark)',
-          darker: 'var(--neutral-darker)'
-        },
-        success: {
-          light: 'var(--success-light-color)',
-          DEFAULT: 'var(--success-color)',
-          dark: 'var(--success-dark-color)',
-        },
-        warning: {
-          light: 'var(--warning-light-color)',
-          DEFAULT: 'var(--warning-color)',
-          dark: 'var(--warning-dark-color)',
-        },
-        danger: {
-          light: 'var(--danger-light-color)',
-          DEFAULT: 'var(--danger-color)',
-          dark: 'var(--danger-dark-color)',
-        },
-        info: {
-          light: 'var(--info-light-color)',
-          DEFAULT: 'var(--info-color)',
-          dark: 'var(--info-dark-color)',
-        },
-      }
-    },
-  },
-  // https://dev.to/kachkolasa/how-to-use-tailwindcss-bootstrap-in-the-same-project-5ho
-  corePlugins: {
-    preflight: false,
-  },
-  plugins: [
-    require('@tailwindcss/typography'),
-  ],
-  important: '.sb-tailwind',
-  safelist: [
-    'bg-primary-transparent',
-    'bg-primary-lighter',
-    'bg-primary-light',
-    'bg-primary',
-    'bg-primary-dark',
-    'bg-primary-darker',
-    'bg-neutral-transparent',
-    'bg-neutral-lighter',
-    'bg-neutral-light',
-    'bg-neutral',
-    'bg-neutral-dark',
-    'bg-neutral-darker',
-    'bg-success-light',
-    'bg-success',
-    'bg-success-dark',
-    'bg-warning-light',
-    'bg-warning',
-    'bg-warning-dark',
-    'bg-danger-light',
-    'bg-danger',
-    'bg-danger-dark',
-    'bg-info-light',
-    'bg-info',
-    'bg-info-dark',
-  ],
+- Add the following file `assets/admin/styles/tailwind.css` (plain CSS, **not** SCSS: Tailwind 4 must not be processed through Sass)
+```css
+/* Theme only, no preflight to avoid conflicts with Bootstrap / Sonata (replaces the v3 `preflight: false`) */
+@import "tailwindcss/theme.css" layer(theme) source(none);
+
+/* Smartbooster components (`.sb-tailwind`, `.sb-documentation`, `.sb-history-comment`...) based on `@apply`, it uses the theme, plugins and colors defined below */
+@import "../../../vendor/smartbooster/sonata-bundle/assets/styles/sb-tailwind.css";
+
+/* Templates scanned by Tailwind, paths are relative to this file (replaces the v3 `content`) */
+@source "../../../templates";
+@source "../../../vendor/smartbooster/sonata-bundle/templates";
+
+@plugin "@tailwindcss/typography";
+
+/* Custom colors based on the CSS variables defined below */
+@theme inline {
+  --color-primary-transparent: var(--primary-transparent);
+  --color-primary-lighter: var(--primary-lighter);
+  --color-primary-light: var(--primary-light);
+  --color-primary: var(--primary-default);
+  --color-primary-dark: var(--primary-dark);
+  --color-primary-darker: var(--primary-darker);
+
+  --color-neutral-transparent: var(--neutral-transparent);
+  --color-neutral-lighter: var(--neutral-lighter);
+  --color-neutral-light: var(--neutral-light);
+  --color-neutral: var(--neutral-default);
+  --color-neutral-dark: var(--neutral-dark);
+  --color-neutral-darker: var(--neutral-darker);
+
+  --color-success-light: var(--success-light-color);
+  --color-success: var(--success-color);
+  --color-success-dark: var(--success-dark-color);
+
+  --color-warning-light: var(--warning-light-color);
+  --color-warning: var(--warning-color);
+  --color-warning-dark: var(--warning-dark-color);
+
+  --color-danger-light: var(--danger-light-color);
+  --color-danger: var(--danger-color);
+  --color-danger-dark: var(--danger-dark-color);
+
+  --color-info-light: var(--info-light-color);
+  --color-info: var(--info-color);
+  --color-info-dark: var(--info-dark-color);
+}
+
+/* Classes built dynamically in the bundle templates such as macros/badge.html.twig (replaces the v3 `safelist`) */
+@source inline("bg-{primary,neutral}-{transparent,lighter,light,dark,darker}");
+@source inline("bg-{success,warning,danger,info}{,-light,-dark}");
+
+/* Scope every utility under `.sb-tailwind` (replaces the v3 `important: '.sb-tailwind'`) */
+.sb-tailwind {
+  @tailwind utilities;
+}
+
+/* color palette from custom UI chart with customer prefix */
+/* https://tailwindcss.com/docs/colors */
+:root {
+  --primary-transparent: var(--color-blue-50);
+  --primary-lighter: var(--color-blue-200);
+  --primary-light: var(--color-blue-300);
+  --primary-default: var(--color-blue-600);
+  --primary-dark: var(--color-blue-700);
+  --primary-darker: var(--color-blue-900);
+
+  /* Neutral color used for borders, shadows, contrasts ... */
+  --neutral-transparent: var(--color-neutral-50);
+  --neutral-lighter: var(--color-neutral-300);
+  --neutral-light: var(--color-neutral-500);
+  --neutral-default: var(--color-neutral-700);
+  --neutral-dark: var(--color-neutral-800);
+  --neutral-darker: var(--color-neutral-900);
+
+  /* Alert, callout, card */
+  --success-color: var(--color-green-500);
+  --success-light-color: var(--color-green-300);
+  --success-dark-color: var(--color-green-700);
+  --warning-color: var(--color-yellow-500);
+  --warning-light-color: var(--color-yellow-300);
+  --warning-dark-color: var(--color-yellow-700);
+  --danger-color: var(--color-red-600);
+  --danger-light-color: var(--color-red-300);
+  --danger-dark-color: var(--color-red-700);
+  --info-color: var(--color-blue-500);
+  --info-light-color: var(--color-blue-400);
+  --info-dark-color: var(--color-blue-700);
+
+  /* semantic color variables for this project */
+  /* Button */
+  --primary-background-color: var(--primary-default);
+  --primary-hover-background-color: var(--primary-dark);
 }
 ```
 
-- Add the following line to your `webpack.config.js`
+- Add the following lines to your `webpack.config.js`
 ```js
 Encore
   // Existing content ...
-  
+
+  // Tailwind entry, to be loaded in your admin layout next to the `styles` entry
+  .addEntry('tailwind', './assets/admin/styles/tailwind.css')
+
   // Enable postcss for Tailwind
   .enablePostCssLoader((options) => {
     options.postcssOptions = {
@@ -123,62 +137,11 @@ Encore
   })
 ```
 
-- Add the following file `assets\admin\styles\_tailwind_base.scss`
-```scss
-@layer base {
-  /* color palette from custom UI chart with customer prefix */
-  /* https://tailwindcss.com/docs/customizing-colors */
-  :root {
-    /* Pour la configuration tailwind.config.js et la génération de classe automatique */
-    --primary-transparent: theme(colors.blue.50);
-    --primary-lighter: theme(colors.blue.200);
-    --primary-light: theme(colors.blue.300);
-    --primary-default: theme(colors.blue.600);
-    --primary-dark: theme(colors.blue.700);
-    --primary-darker: theme(colors.blue.900);
+- Load the `tailwind` entry (`encore_entry_link_tags('tailwind')`) in your admin layout, **after** your Bootstrap / Sonata styles.
 
-    /* Couleur neutre utilisé pour les bordures, ombres, constrates ... */
-    --neutral-transparent: theme(colors.neutral.50);
-    --neutral-lighter: theme(colors.neutral.300);
-    --neutral-light: theme(colors.neutral.500);
-    --neutral-default: theme(colors.neutral.700);
-    --neutral-dark: theme(colors.neutral.800);
-    --neutral-darker: theme(colors.neutral.900);
+- The bundle `assets/styles/sb-tailwind.css` file uses `@apply` (`prose`, `text-info`...). It must be **imported from your `tailwind.css`** as shown above, never loaded on its own nor from Sass, so `@apply` can see your Tailwind theme.
 
-    /* Alert, callout, card */
-    --success-color: theme(colors.green.500);
-    --success-light-color: theme(colors.green.300);
-    --success-dark-color: theme(colors.green.700);
-    --warning-color: theme(colors.yellow.500);
-    --warning-light-color: theme(colors.yellow.300);
-    --warning-dark-color: theme(colors.yellow.700);
-    --danger-color: theme(colors.red.600);
-    --danger-light-color: theme(colors.red.300);
-    --danger-dark-color: theme(colors.red.700);
-    --info-color: theme(colors.blue.500);
-    --info-light-color: theme(colors.blue.400);
-    --info-dark-color: theme(colors.blue.700);
-  }
-
-  /* semantic color variables for this project */
-  :root {
-    /* Button */
-    --primary-background-color: var(--primary-default);
-    --primary-hover-background-color: var(--primary-dark);
-  }
-}
-```
-
-- And import @tailwind minimal layer on your `admin/main.scss` before your existing content
-```scss
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
-@import "tailwind_base";
-
-// Existing content ...
-```
+- Remove the old `tailwind.config.js`, the `@tailwind base/components/utilities` directives and the `_tailwind_base.scss` file from your `admin/main.scss`.
 
 ## How to enable the ui_banner
 

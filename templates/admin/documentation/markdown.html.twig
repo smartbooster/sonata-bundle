@@ -11,8 +11,8 @@
     <div class="sb-tailwind">
         <div class="flex flex-1 items-stretch">
             {# Mardown Nav #}
-            <div class="hidden lg:!block">
-                <div class="min-h-0 flex w-72 flex-col flex-1 bg-white rounded-md shadow gap-y-5 px-6">
+            <div class="hidden lg:block!">
+                <div class="min-h-0 flex w-72 flex-col flex-1 bg-white rounded-md shadow-sm gap-y-5 px-6">
                     <nav class="flex flex-1 flex-col py-8">
                         <ul role="list" class="flex flex-1 flex-col gap-y-7 list-none ps-0 mb-0">
                             {% for directory, files in markdown_nav %}
@@ -50,7 +50,7 @@
             {# Mardown Content #}
             <div class="container-medium">
                 <div class="px-4 sm:px-6 md:px-8">
-                    <div class="bg-white rounded-md shadow px-6">
+                    <div class="bg-white rounded-md shadow-sm px-6">
                         {% if markdown_content is not null %}
                             <article id="markdown-content" class="sb-documentation mt-6"></article>
                         {% else %}

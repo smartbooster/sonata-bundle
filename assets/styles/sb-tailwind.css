@@ -1,0 +1,77 @@
+/*
+ * Smartbooster Tailwind components.
+ *
+ * Do NOT load this file on its own: `@apply` needs your Tailwind theme, plugins and custom colors.
+ * Import it from your own tailwind.css instead, see docs/tailwind.md
+ */
+
+.sb-tailwind {
+  /* Additional overhead to have an ISO rendering with our platform-bundle */
+  font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+
+  .ps-0 {
+    padding-inline-start: 0px;
+  }
+  .container-full {
+    @apply mx-auto w-full;
+  }
+  .container-large {
+    @apply mx-auto w-full;
+    max-width: 1729px; /* Corresponds to full width on a 1920px screen with the vertical scrollbar */
+  }
+  .container-medium {
+    @apply mx-auto w-full max-w-screen-xl; /* 1280px */
+  }
+  .container-small {
+    @apply mx-auto w-full max-w-screen-md; /* 768px */
+  }
+  .sb-history-comment {
+    @apply prose prose-sm prose-stone prose-a:text-info prose-a:no-underline hover:prose-a:underline max-w-none rounded-lg border border-solid border-neutral-lighter py-2 px-4 my-2;
+  }
+}
+
+/* Tailwind custom Smartbooster prose styles */
+.sb-documentation {
+  max-width: 100%;
+  @apply prose prose-a:text-info prose-a:no-underline hover:prose-a:underline hover:prose-a:text-info max-w-none inline-block;
+  h1, h2, h3, h4 {
+    a {
+      @apply text-inherit;
+    }
+    a:hover {
+      @apply no-underline;
+      @apply text-inherit;
+    }
+  }
+  h1, h2 {
+    a {
+      @apply font-bold;
+    }
+  }
+  h3, h4 {
+    a {
+      @apply font-semibold;
+    }
+  }
+  p {
+    img {
+      @apply block;
+    }
+  }
+  table {
+    @apply border-collapse border border-slate-400 border-solid;
+  }
+  thead th {
+    @apply bg-slate-100 font-semibold;
+  }
+  th, td {
+    @apply px-2 py-2 border border-slate-300 border-solid;
+  }
+  img {
+    height: auto;
+    max-width: 100%;
+    &:hover {
+      transform: scale(1.25);
+    }
+  }
+}
