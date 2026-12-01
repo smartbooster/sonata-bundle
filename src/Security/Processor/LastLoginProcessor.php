@@ -3,7 +3,7 @@
 namespace Smart\SonataBundle\Security\Processor;
 
 use DateTime;
-use Doctrine\ORM\EntityManager;
+use Doctrine\ORM\EntityManagerInterface;
 use Smart\SonataBundle\Security\LastLoginInterface;
 
 /**
@@ -12,14 +12,14 @@ use Smart\SonataBundle\Security\LastLoginInterface;
 class LastLoginProcessor
 {
     /**
-     * @var EntityManager
+     * @var EntityManagerInterface
      */
     private $em;
 
     /**
-     * @param EntityManager $em
+     * @param EntityManagerInterface $em
      */
-    public function __construct(EntityManager $em)
+    public function __construct(EntityManagerInterface $em)
     {
         $this->em = $em;
     }

@@ -5,6 +5,9 @@ UPGRADE FROM 2.X to 3.0
 
 This section list all the changes that are considered BC Break and will node code adjustment from upgrading to version 3 (not released yet).
 
+### Requirements
+- The `MYSQL_ADDON_VERSION` env variable (and the `mysql_addon_version` parameter) is no longer supported, define `MYSQL_VERSION` instead (it was only a fallback used when `MYSQL_VERSION` was not set)
+
 ### Entity
 
 - Remove `Smart\SonataBundle\Entity\Log\BatchLog`, use `Smart\CoreBundle\Entity\ProcessTrait` and `Smart\CoreBundle\Entity\ProcessInterface` instead

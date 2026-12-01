@@ -26,7 +26,9 @@
     "yokai/security-token-bundle": "^3.3",
     "smartbooster/core-bundle": "^1.16.0",
     "vich/uploader-bundle": "^1.19 || ^2.3",
-    "yokai/enum-bundle": "^4.1 || ^5.0"
+    "yokai/enum-bundle": "^4.1 || ^5.0",
+    "doctrine/orm": "^3.0",
+    "doctrine/dbal": "^4.0"
   },
   "require-dev": {
     "smartbooster/standard-bundle": "^1.0",

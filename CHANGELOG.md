@@ -4,11 +4,17 @@ CHANGELOG
 ### Changed
 - Upgrade PHPUnit from 11.5 to **12.2** (`@dataProvider` annotations replaced by `#[DataProvider]` attributes in tests)
 - Test `config/packages/doctrine.yaml` made compliant with Doctrine ORM 3 (removed `auto_generate_proxy_classes` and the `when@test` DBAL `use_savepoints` config)
+- `LastLoginProcessor` now type-hints `Doctrine\ORM\EntityManagerInterface` instead of `Doctrine\ORM\EntityManager`
+- Remove the legacy Doctrine / Validator docblock annotations (`@ORM`, `@Assert`, `@SmartAssert`) from `Parameter`, `UserTrait` and `PasswordSafeableTrait`, only PHP attributes are kept
+- CI now runs on Doctrine ORM `^3.0` only
 
 ### BC BREAK
 - Remove deprecated history and batch elements, see [UPGRADE-3.0.md](UPGRADE-3.0.md#entity)
   - `Entity\Log\BatchLog`, `Admin\BatchLogAdmin`, `Repository\Log\BatchLogRepository` and `Logger\BatchLogger`, use `Smart\CoreBundle\Entity\ProcessTrait` / `ProcessInterface` and `Smart\CoreBundle\Monitor\ProcessMonitor` instead
   - `Entity\Log\HistorizableInterface`, `Entity\Log\HistorizableTrait` and `Logger\HistoryLogger`, use the `Smart\CoreBundle` equivalents instead
+  - `templates/admin/base_field/timeline_history_field.html.twig` and `templates/admin/parameter_admin/timeline_history_field.html.twig`, use `show_history_field.html.twig` instead
+- Doctrine ORM 2 is no longer supported, `composer.json` now requires `doctrine/orm` `^3.0` and `doctrine/dbal` `^4.0`
+- The `MYSQL_ADDON_VERSION` env variable (and the `mysql_addon_version` parameter) is no longer supported by the `HealthCheckController`, use `MYSQL_VERSION` instead, see [UPGRADE-3.0.md](UPGRADE-3.0.md#requirements)
 - Upgrade from Tailwind CSS 3 to **Tailwind CSS 4**, see [UPGRADE-3.0.md](UPGRADE-3.0.md#front--tailwind) and [docs/tailwind.md](docs/tailwind.md)
   - `assets/styles/_tailwind.scss` and the `.sb-documentation` part of `_documentation.scss` moved to `assets/styles/sb-tailwind.css`, to be imported from your `tailwind.css`
   - Tailwind utilities renamed in templates (`shadow-sm`, `rounded-sm`, `text-xs!`, `lg:block!`, ...)
