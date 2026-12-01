@@ -11,6 +11,15 @@
 
 [![SymfonyInsight](https://insight.symfony.com/projects/2ae233dc-0bfc-4a3a-a4ab-6b87acdd98ea/small.svg)](https://insight.symfony.com/projects/2ae233dc-0bfc-4a3a-a4ab-6b87acdd98ea)
 
+## Requirements
+
+- PHP `^8.4`
+- Symfony `^7.4`
+- Doctrine ORM `^3.0` and DBAL `^4.0`
+- Tailwind CSS `^4` (only if you use the Tailwind templates)
+
+> Upgrading from 2.x ? Read the [UPGRADE-3.0.md](UPGRADE-3.0.md) guide.
+
 ## Installation
 
 ### Add the bundle as dependency with Composer
