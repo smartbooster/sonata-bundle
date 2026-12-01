@@ -16,7 +16,6 @@ jobs:
           '8.4',
           '8.5'
         ]
-        orm: ['^3.0']
     container:
       image: ghcr.io/${{ github.repository_owner }}/symfony-docker:php${{ matrix.php }}
       credentials:
@@ -33,10 +32,6 @@ jobs:
       # —— Composer 🧙‍️ —————————————————————————————————————————————————————————
       - name: Validate composer.json and composer.lock
         run: composer validate
-
-      # Dynamically update composer.json dependencies before running make install
-      - name: "Restrict Doctrine ORM version"
-        run: composer require "doctrine/orm:${{ matrix.orm }}" --no-update --no-interaction
 
       - name: Install
         run: make install
