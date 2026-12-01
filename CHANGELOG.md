@@ -1,6 +1,6 @@
 CHANGELOG
 ===================
-## v3.0.0 - (unreleased)
+## v3.0.0 - (2026-12-01)
 ### Changed
 - Upgrade PHPUnit from 11.5 to **12.2** (`@dataProvider` annotations replaced by `#[DataProvider]` attributes in tests)
 - Test `config/packages/doctrine.yaml` made compliant with Doctrine ORM 3 (removed `auto_generate_proxy_classes` and the `when@test` DBAL `use_savepoints` config)
@@ -12,6 +12,9 @@ CHANGELOG
 - Enable Rector `withComposerBased(doctrine, phpunit, symfony)` : `ParameterLoadCommand` now uses the `#[AsCommand]` attribute (name, description and help) and returns `Command::SUCCESS`, `SecuritySubscriber` now uses `#[AsEventListener]` instead of `EventSubscriberInterface`, `FormatExtension` and `HistoryExtension` now use `#[AsTwigFunction]` instead of extending `AbstractExtension` (their services are now `autoconfigure: true` instead of manually tagged), `Configuration` drops the extra parentheses around `new TreeBuilder(...)` (PHP 8.4), tests call `ContainerBuilder::compile(true)`
 - `SmartSonataExtension::load()` and `prepend()` now declare a `void` return type
 - Add `symfony/dependency-injection` and `symfony/config` `^7.4` as explicit requirements in `composer.json`
+
+### Deprecated
+- `Admin\AbstractAdmin::get()` now triggers an `E_USER_DEPRECATED`, inject your services via the constructor instead (removal planned in 4.0)
 
 ### BC BREAK
 - Minimum PHP version raised from 8.1 to **8.4**
