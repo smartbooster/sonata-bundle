@@ -10,6 +10,8 @@ CHANGELOG
 - Apply Rector `withPhpSets()` (PHP 8.4) on `config`, `public`, `src` and `tests` : constructor property promotion with `readonly` (`ActionExtension`, `EncodePasswordExtension`, `ParameterAdmin`, `ParameterLoadCommand`, `AbstractSecurityController`, `UserProcessor`, `ParameterLoader`, `BaseMailer`, ...), typed class constants (`const int`), arrow functions / first-class callables, short array syntax, non-capturing `catch`, `Parameter` now implements `\Stringable`
 - Add `rector/rector` `^2.9` as a dev dependency and a `rector.php` config
 - Enable Rector `withComposerBased(doctrine, phpunit, symfony)` : `ParameterLoadCommand` now uses the `#[AsCommand]` attribute (name, description and help) and returns `Command::SUCCESS`, `SecuritySubscriber` now uses `#[AsEventListener]` instead of `EventSubscriberInterface`, `FormatExtension` and `HistoryExtension` now use `#[AsTwigFunction]` instead of extending `AbstractExtension` (their services are now `autoconfigure: true` instead of manually tagged), `Configuration` drops the extra parentheses around `new TreeBuilder(...)` (PHP 8.4), tests call `ContainerBuilder::compile(true)`
+- `SmartSonataExtension::load()` and `prepend()` now declare a `void` return type
+- Add `symfony/dependency-injection` and `symfony/config` `^7.4` as explicit requirements in `composer.json`
 
 ### BC BREAK
 - Minimum PHP version raised from 8.1 to **8.4**
@@ -18,6 +20,11 @@ CHANGELOG
   - `Entity\Log\BatchLog`, `Admin\BatchLogAdmin`, `Repository\Log\BatchLogRepository` and `Logger\BatchLogger`, use `Smart\CoreBundle\Entity\ProcessTrait` / `ProcessInterface` and `Smart\CoreBundle\Monitor\ProcessMonitor` instead
   - `Entity\Log\HistorizableInterface`, `Entity\Log\HistorizableTrait` and `Logger\HistoryLogger`, use the `Smart\CoreBundle` equivalents instead
   - `templates/admin/base_field/timeline_history_field.html.twig` and `templates/admin/parameter_admin/timeline_history_field.html.twig`, use `show_history_field.html.twig` instead
+- Dropped compatibility with older dependencies versions, see [UPGRADE-3.0.md](UPGRADE-3.0.md#requirements)
+  - `sonata-project/intl-bundle` `^3.0` (was `^2.12 || ^3.0`)
+  - `symfony/webpack-encore-bundle` `^2.0` (was `^1.15 || ^2.0`)
+  - `vich/uploader-bundle` `^2.3` (was `^1.19 || ^2.3`)
+  - `yokai/enum-bundle` `^5.0` (was `^4.1 || ^5.0`)
 - Doctrine ORM 2 is no longer supported, `composer.json` now requires `doctrine/orm` `^3.0` and `doctrine/dbal` `^4.0`
 - The `MYSQL_ADDON_VERSION` env variable (and the `mysql_addon_version` parameter) is no longer supported by the `HealthCheckController`, use `MYSQL_VERSION` instead, see [UPGRADE-3.0.md](UPGRADE-3.0.md#requirements)
 - Upgrade from Tailwind CSS 3 to **Tailwind CSS 4**, see [UPGRADE-3.0.md](UPGRADE-3.0.md#front--tailwind) and [docs/tailwind.md](docs/tailwind.md)

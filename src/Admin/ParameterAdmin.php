@@ -164,7 +164,7 @@ class ParameterAdmin extends AbstractAdmin
                 $valueOptions['scale'] = 0;
             }
         } elseif ($parameter->isEmailType()) {
-            // MDT Should be converted with Assert\When for when we drop support for SF 5.4
+            // MDT NTH : Should be converted with Assert\When
             $valueOptions['constraints'] = [new Email()];
         }
         $form->add('value', $valueType, [

@@ -15,8 +15,10 @@
   "require": {
     "php": "^8.4",
     "sonata-project/doctrine-orm-admin-bundle": "^4.2",
-    "sonata-project/intl-bundle": "^2.12 || ^3.0",
-    "symfony/webpack-encore-bundle": "^1.15 || ^2.0",
+    "sonata-project/intl-bundle": "^3.0",
+    "symfony/webpack-encore-bundle": "^2.0",
+    "symfony/dependency-injection": "^7.4",
+    "symfony/config": "^7.4",
     "symfony/mailer": "^7.4",
     "symfony/process": "^7.4",
     "symfony/property-info": "^7.4",
@@ -25,8 +27,8 @@
     "symfony/expression-language": "^7.4",
     "yokai/security-token-bundle": "^3.3",
     "smartbooster/core-bundle": "^1.16.0",
-    "vich/uploader-bundle": "^1.19 || ^2.3",
-    "yokai/enum-bundle": "^4.1 || ^5.0",
+    "vich/uploader-bundle": "^2.3",
+    "yokai/enum-bundle": "^5.0",
     "doctrine/orm": "^3.0",
     "doctrine/dbal": "^4.0"
   },

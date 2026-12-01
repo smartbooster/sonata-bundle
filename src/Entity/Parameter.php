@@ -51,7 +51,7 @@ class Parameter implements ParameterInterface, \Stringable
     #[Assert\Callback]
     public function validate(ExecutionContextInterface $context, $payload): void
     {
-        // MDT Should be converted with Assert\When for when we drop support for SF 5.4
+        // MDT NTH :Should be converted with Assert\When.
         if (!$this->isBooleanType() && $this->getValue() === null || $this->getValue() === '') {
             $context->buildViolation("This value should not be blank.")
                 ->atPath('value')
