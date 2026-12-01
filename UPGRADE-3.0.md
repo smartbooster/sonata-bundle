@@ -30,7 +30,7 @@ This section list all the changes that are considered BC Break and will node cod
 
 ### Security
 
-- `SmartUserInterface` now extends `MailableInterface` so you need to define his methods
+- `SmartUserInterface` now extends `Smart\CoreBundle\Entity\MailableInterface` and `Smart\CoreBundle\Entity\User\UserProfileInterface` so your User entity needs to define their methods (`getProfile(): string` for `UserProfileInterface`, which also implies `\Stringable`)
 
 ### Templates
 

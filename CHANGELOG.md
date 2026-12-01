@@ -17,6 +17,7 @@ CHANGELOG
 - `Admin\AbstractAdmin::get()` now triggers an `E_USER_DEPRECATED`, inject your services via the constructor instead (removal planned in 4.0)
 
 ### BC BREAK
+- `Security\SmartUserInterface` now extends `Smart\CoreBundle\Entity\MailableInterface` and `Smart\CoreBundle\Entity\User\UserProfileInterface`, your User entity must implement their methods, see [UPGRADE-3.0.md](UPGRADE-3.0.md#security)
 - Minimum PHP version raised from 8.1 to **8.4**
 - Minimum Symfony version raised from 5.4 / 6.4 to **7.4**, `composer.json` now requires `^7.4` for every `symfony/*` package
 - Remove deprecated history and batch elements, see [UPGRADE-3.0.md](UPGRADE-3.0.md#entity)
