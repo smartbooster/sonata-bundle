@@ -18,25 +18,10 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 class SecuritySubscriber implements EventSubscriberInterface
 {
     /**
-     * @var LastLoginProcessor
-     */
-    private $lastLoginProcessor;
-
-    /**
-     * @var TranslatorInterface
-     */
-    private $translator;
-
-    private HistoryDoctrineListener $historyListener;
-
-    /**
      * @param LastLoginProcessor $lastLoginProcessor
      */
-    public function __construct(LastLoginProcessor $lastLoginProcessor, TranslatorInterface $translator, HistoryDoctrineListener $historyListener)
+    public function __construct(private readonly LastLoginProcessor $lastLoginProcessor, private readonly TranslatorInterface $translator, private readonly HistoryDoctrineListener $historyListener)
     {
-        $this->lastLoginProcessor = $lastLoginProcessor;
-        $this->translator = $translator;
-        $this->historyListener = $historyListener;
     }
 
     /**

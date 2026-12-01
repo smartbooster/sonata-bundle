@@ -2,6 +2,7 @@
 
 namespace Smart\SonataBundle\DependencyInjection\Compiler;
 
+use Symfony\Component\DependencyInjection\ContainerInterface;
 use Smart\SonataBundle\Admin\SmartAdminInterface;
 use Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
@@ -22,7 +23,7 @@ class AdminCompilerPass implements CompilerPassInterface
                 continue;
             }
             $adminDefinition->addMethodCall('setTokenManager', [new Reference('security.token_storage')]);
-            $adminDefinition->addMethodCall('setContainer', [new Reference('Symfony\Component\DependencyInjection\ContainerInterface')]);
+            $adminDefinition->addMethodCall('setContainer', [new Reference(ContainerInterface::class)]);
         }
     }
 }

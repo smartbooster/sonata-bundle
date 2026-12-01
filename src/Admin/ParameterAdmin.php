@@ -25,17 +25,15 @@ use Yokai\EnumBundle\Form\Type\EnumType;
  */
 class ParameterAdmin extends AbstractAdmin
 {
-    private ParameterTypeEnum $typeEnum;
     public ?string $showHistoryTemplate = '@SmartSonata/admin/parameter_admin/show_history_field.html.twig';
 
     public function __construct(
         string $code,
         ?string $class,
         string $baseControllerName,
-        ParameterTypeEnum $typeEnum,
+        private readonly ParameterTypeEnum $typeEnum,
     ) {
         parent::__construct($code, $class, $baseControllerName);
-        $this->typeEnum = $typeEnum;
     }
 
     protected function configureRoutes(RouteCollectionInterface $collection): void

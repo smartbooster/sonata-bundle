@@ -2,8 +2,6 @@
 
 namespace Smart\SonataBundle\Tests\Provider;
 
-use Doctrine\ORM\EntityNotFoundException;
-use Smart\SonataBundle\Provider\ParameterProvider;
 use Smart\StandardBundle\AbstractWebTestCase;
 
 /**

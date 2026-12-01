@@ -16,10 +16,10 @@ class HistoryExtension extends AbstractExtension
     public function getFunctions(): array
     {
         return [
-            new TwigFunction('history_get_row_icon_name', [$this, 'getRowIconName']),
-            new TwigFunction('history_get_row_icon_class', [$this, 'getRowIconClass']),
-            new TwigFunction('history_get_row_icon_prefix', [$this, 'getRowIconPrefix']),
-            new TwigFunction('history_get_row_title', [$this, 'getRowTitle']),
+            new TwigFunction('history_get_row_icon_name', $this->getRowIconName(...)),
+            new TwigFunction('history_get_row_icon_class', $this->getRowIconClass(...)),
+            new TwigFunction('history_get_row_icon_prefix', $this->getRowIconPrefix(...)),
+            new TwigFunction('history_get_row_title', $this->getRowTitle(...)),
         ];
     }
 
@@ -83,17 +83,11 @@ class HistoryExtension extends AbstractExtension
             return $toReturn;
         }
 
-        switch ($row['code']) {
-            case 'email.sent':
-            case 'import':
-                $toReturn = $codeTitle . ($toReturn !== null ? (' : ' . $toReturn) : '');
-                break;
-            case 'crt':
-            case 'upd':
-            case 'arc':
-                $toReturn = $codeTitle;
-                break;
-        }
+        $toReturn = match ($row['code']) {
+            'email.sent', 'import' => $codeTitle . ($toReturn !== null ? (' : ' . $toReturn) : ''),
+            'crt', 'upd', 'arc' => $codeTitle,
+            default => $toReturn,
+        };
 
         return $toReturn;
     }

@@ -2,6 +2,7 @@
 
 namespace Smart\SonataBundle\Entity;
 
+use Smart\SonataBundle\Repository\ParameterRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Smart\CoreBundle\Entity\Log\HistorizableTrait;
@@ -15,8 +16,8 @@ use Symfony\Component\Validator\Constraints as Assert;
  * @author Mathieu Ducrot <mathieu.ducrot@smartbooster.io>
  */
 #[ORM\Table(name: "smart_parameter")]
-#[ORM\Entity(repositoryClass: "Smart\SonataBundle\Repository\ParameterRepository")]
-class Parameter implements ParameterInterface
+#[ORM\Entity(repositoryClass: ParameterRepository::class)]
+class Parameter implements ParameterInterface, \Stringable
 {
     use HistorizableTrait;
 
@@ -78,7 +79,7 @@ class Parameter implements ParameterInterface
         }
     }
 
-    public function __toString()
+    public function __toString(): string
     {
         return $this->getCode();
     }

@@ -67,11 +67,7 @@ class EmailProvider
 
     public function getEmail(string $code): ?TemplatedEmail
     {
-        if (isset($this->getEmails()[$code])) {
-            return $this->getEmails()[$code];
-        }
-
-        return null;
+        return $this->getEmails()[$code] ?? null;
     }
 
     /**
@@ -104,8 +100,6 @@ class EmailProvider
         $toReturn = $this->getEmails();
 
         // @phpstan-ignore-next-line
-        return array_filter($toReturn, function ($email) use ($group) {
-            return preg_match("/^$group\./", $email->getCode());
-        });
+        return array_filter($toReturn, fn($email) => preg_match("/^$group\./", $email->getCode()));
     }
 }

@@ -66,10 +66,10 @@ class SmartSonataExtension extends Extension implements PrependExtensionInterfac
         }
 
         // Override bundle template from another bundle in Symfony 4/5 https://stackoverflow.com/a/52693472
-        $container->prependExtensionConfig('twig', array(
-            'paths' => array(
+        $container->prependExtensionConfig('twig', [
+            'paths' => [
                 '%kernel.project_dir%/vendor/smartbooster/sonata-bundle/src/Resources/SmartSonataBundle/views' => 'SmartSonata',
-            ),
-        ));
+            ],
+        ]);
     }
 }

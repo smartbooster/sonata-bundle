@@ -14,11 +14,8 @@ use Symfony\Component\Console\Style\SymfonyStyle;
  */
 class ParameterLoadCommand extends Command
 {
-    private ParameterLoader $parameterLoader;
-
-    public function __construct(ParameterLoader $parameterLoader)
+    public function __construct(private readonly ParameterLoader $parameterLoader)
     {
-        $this->parameterLoader = $parameterLoader;
         parent::__construct();
     }
 

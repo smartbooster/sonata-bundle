@@ -12,16 +12,10 @@ use Smart\SonataBundle\Security\LastLoginInterface;
 class LastLoginProcessor
 {
     /**
-     * @var EntityManagerInterface
-     */
-    private $em;
-
-    /**
      * @param EntityManagerInterface $em
      */
-    public function __construct(EntityManagerInterface $em)
+    public function __construct(private readonly EntityManagerInterface $em)
     {
-        $this->em = $em;
     }
 
     /**

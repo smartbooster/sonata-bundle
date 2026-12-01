@@ -631,12 +631,6 @@ parameters:
 			path: src/Mailer/EmailProvider.php
 
 		-
-			message: '#^Parameter \#2 \$subject of function preg_match expects string, string\|null given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/Mailer/EmailProvider.php
-
-		-
 			message: '#^Method Smart\\SonataBundle\\Provider\\ParameterProvider\:\:get\(\) should return Smart\\SonataBundle\\Entity\\ParameterInterface but returns mixed\.$#'
 			identifier: return.type
 			count: 1

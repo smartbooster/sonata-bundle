@@ -13,7 +13,7 @@ class FormatExtension extends AbstractExtension
     public function getFunctions(): array
     {
         return [
-            new TwigFunction('is_iso8601_datetime', [$this, 'isIso8601Datetime']),
+            new TwigFunction('is_iso8601_datetime', $this->isIso8601Datetime(...)),
         ];
     }
 
@@ -25,7 +25,7 @@ class FormatExtension extends AbstractExtension
             }
             $dt = new \DateTime($date);
             return $dt->format(\DateTimeInterface::ATOM) === $date;
-        } catch (\Exception $e) {
+        } catch (\Exception) {
             return false;
         }
     }

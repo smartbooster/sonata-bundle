@@ -26,8 +26,8 @@ class DependencyInjectionTest extends TestCase
     {
         $bundle = new SmartSonataBundle();
         $this->container = new ContainerBuilder();
-        $this->container->setDefinition('Doctrine\ORM\EntityManagerInterface', new Definition(EntityManagerInterface::class));
-        $this->container->setDefinition('Sentry\ClientInterface', new Definition(ClientInterface::class));
+        $this->container->setDefinition(EntityManagerInterface::class, new Definition(EntityManagerInterface::class));
+        $this->container->setDefinition(ClientInterface::class, new Definition(ClientInterface::class));
         $this->container->registerExtension($bundle->getContainerExtension());
         $bundle->build($this->container);
     }

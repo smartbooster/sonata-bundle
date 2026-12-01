@@ -15,22 +15,10 @@ class BaseMailer
     private string $senderAddress;
     private string $senderName = '';
     protected ?string $recipientToString = null;
-    protected MailerInterface $mailer;
-    protected EmailProvider $provider;
-    protected TranslatorInterface $translator;
-    protected HistoryLogger $historyLogger;
     protected bool $flushLog = true;
 
-    public function __construct(
-        MailerInterface $mailer,
-        EmailProvider $provider,
-        TranslatorInterface $translator,
-        HistoryLogger $historyLogger
-    ) {
-        $this->mailer = $mailer;
-        $this->provider = $provider;
-        $this->translator = $translator;
-        $this->historyLogger = $historyLogger;
+    public function __construct(protected MailerInterface $mailer, protected EmailProvider $provider, protected TranslatorInterface $translator, protected HistoryLogger $historyLogger)
+    {
     }
 
     /**
@@ -135,9 +123,7 @@ class BaseMailer
             $separator = ';';
         }
         if (!empty($separator)) {
-            $toReturn = array_map(function ($elem) {
-                return trim($elem);
-            }, explode($separator, $string));
+            $toReturn = array_map(trim(...), explode($separator, $string));
         } else {
             $toReturn = [$string];
         }
