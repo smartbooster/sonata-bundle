@@ -3,6 +3,7 @@ CHANGELOG
 ## v3.0.0 - (unreleased)
 ### Changed
 - Upgrade PHPUnit from 11.5 to **12.2** (`@dataProvider` annotations replaced by `#[DataProvider]` attributes in tests)
+- Test `config/packages/doctrine.yaml` made compliant with Doctrine ORM 3 (removed `auto_generate_proxy_classes` and the `when@test` DBAL `use_savepoints` config)
 
 ## v2.14.0 - (2026-10-16)
 ### Changed
