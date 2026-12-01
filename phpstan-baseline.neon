@@ -799,6 +799,18 @@ parameters:
 			path: tests/Entity/User/User.php
 
 		-
+			message: '#^Method Smart\\SonataBundle\\Tests\\Twig\\Extension\\FormatExtensionTest\:\:iso8601Provider\(\) return type has no value type specified in iterable type iterable\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: tests/Twig/Extension/FormatExtensionTest.php
+
+		-
+			message: '#^Method Smart\\SonataBundle\\Tests\\Twig\\Extension\\FormatExtensionTest\:\:testIsIso8601Datetime\(\) has parameter \$value with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: tests/Twig/Extension/FormatExtensionTest.php
+
+		-
 			message: '#^Call to function method_exists\(\) with ''Symfony\\\\Component\\\\Dotenv\\\\Dotenv'' and ''bootEnv'' will always evaluate to false\.$#'
 			identifier: function.impossibleType
 			count: 1
