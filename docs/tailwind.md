@@ -126,8 +126,8 @@ module.exports = {
 Encore
   // Existing content ...
 
-  // Tailwind entry, to be loaded in your admin layout next to the `styles` entry
-  .addEntry('tailwind', './assets/admin/styles/tailwind.css')
+  // Tailwind entry, automatically loaded by the bundle layouts (build/admin/tailwind.css) after build/admin/main.css
+  .addStyleEntry('admin/tailwind', './assets/admin/styles/tailwind.css')
 
   // Enable postcss for Tailwind
   .enablePostCssLoader((options) => {
@@ -137,7 +137,7 @@ Encore
   })
 ```
 
-- Load the `tailwind` entry (`encore_entry_link_tags('tailwind')`) in your admin layout, **after** your Bootstrap / Sonata styles.
+- The `standard_layout.html.twig` and `empty_layout.html.twig` of the bundle load `build/admin/tailwind.css` right after `build/admin/main.css` (so after your Bootstrap / Sonata styles), nothing to add in your layouts. The entry must be named `admin/tailwind` as shown above.
 
 - The bundle `assets/styles/sb-tailwind.css` file uses `@apply` (`prose`, `text-info`...). It must be **imported from your `tailwind.css`** as shown above, never loaded on its own nor from Sass, so `@apply` can see your Tailwind theme.
 

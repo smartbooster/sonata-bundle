@@ -29,11 +29,13 @@ CHANGELOG
   - `symfony/webpack-encore-bundle` `^2.0` (was `^1.15 || ^2.0`)
   - `vich/uploader-bundle` `^2.3` (was `^1.19 || ^2.3`)
   - `yokai/enum-bundle` `^5.0` (was `^4.1 || ^5.0`)
+- The `batch_log` table has no more entity (`BatchLog` removed), generate a migration to drop it if you don't use it anymore, see [UPGRADE-3.0.md](UPGRADE-3.0.md#entity)
 - Doctrine ORM 2 is no longer supported, `composer.json` now requires `doctrine/orm` `^3.0` and `doctrine/dbal` `^4.0`
 - The `MYSQL_ADDON_VERSION` env variable (and the `mysql_addon_version` parameter) is no longer supported by the `HealthCheckController`, use `MYSQL_VERSION` instead, see [UPGRADE-3.0.md](UPGRADE-3.0.md#requirements)
 - Upgrade from Tailwind CSS 3 to **Tailwind CSS 4**, see [UPGRADE-3.0.md](UPGRADE-3.0.md#front--tailwind) and [docs/tailwind.md](docs/tailwind.md)
   - `assets/styles/_tailwind.scss` and the `.sb-documentation` part of `_documentation.scss` moved to `assets/styles/sb-tailwind.css`, to be imported from your `tailwind.css`
   - Tailwind utilities renamed in templates (`shadow-sm`, `rounded-sm`, `text-xs!`, `lg:block!`, ...)
+  - `standard_layout.html.twig` and `empty_layout.html.twig` now load `build/admin/tailwind.css` after `build/admin/main.css`, declare the `admin/tailwind` Encore entry (`.addStyleEntry('admin/tailwind', './assets/admin/styles/tailwind.css')`) otherwise it results in a 404
 
 ## v2.14.0 - (2026-10-16)
 ### Changed
