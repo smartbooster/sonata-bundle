@@ -1,5 +1,9 @@
 CHANGELOG
 ===================
+## v3.0.0 - (unreleased)
+### Changed
+- Upgrade PHPUnit from 11.5 to **12.2** (`@dataProvider` annotations replaced by `#[DataProvider]` attributes in tests)
+
 ## v2.14.0 - (2026-10-16)
 ### Changed
 - `HealthCheckController::getJsVulnerabilities` switch front package manager to audit javacscript CVE from yarn to npm.
