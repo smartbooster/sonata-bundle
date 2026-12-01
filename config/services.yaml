@@ -2,15 +2,6 @@ parameters:
   mysql_addon_version: '%env(MYSQL_ADDON_VERSION)%'
 
 services:
-  # Admin
-  admin.batch_log:
-    class: Smart\SonataBundle\Admin\BatchLogAdmin
-    arguments:
-      - ~
-      - Smart\SonataBundle\Entity\Log\BatchLog
-      - ~
-    tags:
-      - {name: sonata.admin, manager_type: orm, label: dashboard.label_batch_log}
   admin.parameter:
     class: Smart\SonataBundle\Admin\ParameterAdmin
     arguments:
@@ -138,25 +129,6 @@ services:
   Smart\SonataBundle\Loader\ParameterLoader:
     public: false
     alias: smart_sonata.parameter_loader
-
-  # Logger
-  smart_sonata.batch_logger:
-    class: Smart\SonataBundle\Logger\BatchLogger
-    public: true
-    arguments:
-      - '@Doctrine\ORM\EntityManagerInterface'
-      - '@Sentry\ClientInterface'
-  Smart\SonataBundle\Logger\BatchLogger:
-    public: false
-    alias: smart_sonata.batch_logger
-  smart_sonata.history_logger:
-    class: Smart\SonataBundle\Logger\HistoryLogger
-    public: true
-    arguments:
-      - '@Doctrine\ORM\EntityManagerInterface'
-  Smart\SonataBundle\Logger\HistoryLogger:
-    public: false
-    alias: smart_sonata.history_logger
 
   # Mailer
   Smart\SonataBundle\Mailer\BaseMailer:
