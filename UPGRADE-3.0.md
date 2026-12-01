@@ -7,6 +7,9 @@ This section list all the changes that are considered BC Break and will node cod
 
 ### Requirements
 - The `MYSQL_ADDON_VERSION` env variable (and the `mysql_addon_version` parameter) is no longer supported, define `MYSQL_VERSION` instead (it was only a fallback used when `MYSQL_VERSION` was not set)
+- Minimum PHP version is now **8.4** (it was 8.1)
+- Minimum Symfony version is now **7.4** (it was 5.4 / 6.4), upgrade your application to Symfony 7.4 before updating the bundle
+- Doctrine ORM 2 is no longer supported, `doctrine/orm` `^3.0` and `doctrine/dbal` `^4.0` are required
 
 ### Entity
 

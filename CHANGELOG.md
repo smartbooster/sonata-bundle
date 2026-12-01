@@ -9,9 +9,11 @@ CHANGELOG
 - CI now runs on Doctrine ORM `^3.0` only
 - Apply Rector `withPhpSets()` (PHP 8.4) on `config`, `public`, `src` and `tests` : constructor property promotion with `readonly` (`ActionExtension`, `EncodePasswordExtension`, `ParameterAdmin`, `ParameterLoadCommand`, `AbstractSecurityController`, `UserProcessor`, `ParameterLoader`, `BaseMailer`, ...), typed class constants (`const int`), arrow functions / first-class callables, short array syntax, non-capturing `catch`, `Parameter` now implements `\Stringable`
 - Add `rector/rector` `^2.9` as a dev dependency and a `rector.php` config
+- Enable Rector `withComposerBased(doctrine, phpunit, symfony)` : `ParameterLoadCommand` now uses the `#[AsCommand]` attribute (name, description and help) and returns `Command::SUCCESS`, `SecuritySubscriber` now uses `#[AsEventListener]` instead of `EventSubscriberInterface`, `FormatExtension` and `HistoryExtension` now use `#[AsTwigFunction]` instead of extending `AbstractExtension` (their services are now `autoconfigure: true` instead of manually tagged), `Configuration` drops the extra parentheses around `new TreeBuilder(...)` (PHP 8.4), tests call `ContainerBuilder::compile(true)`
 
 ### BC BREAK
 - Minimum PHP version raised from 8.1 to **8.4**
+- Minimum Symfony version raised from 5.4 / 6.4 to **7.4**, `composer.json` now requires `^7.4` for every `symfony/*` package
 - Remove deprecated history and batch elements, see [UPGRADE-3.0.md](UPGRADE-3.0.md#entity)
   - `Entity\Log\BatchLog`, `Admin\BatchLogAdmin`, `Repository\Log\BatchLogRepository` and `Logger\BatchLogger`, use `Smart\CoreBundle\Entity\ProcessTrait` / `ProcessInterface` and `Smart\CoreBundle\Monitor\ProcessMonitor` instead
   - `Entity\Log\HistorizableInterface`, `Entity\Log\HistorizableTrait` and `Logger\HistoryLogger`, use the `Smart\CoreBundle` equivalents instead

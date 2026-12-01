@@ -2,27 +2,17 @@
 
 namespace Smart\SonataBundle\Twig\Extension;
 
+use Twig\Attribute\AsTwigFunction;
 use Symfony\Contracts\Translation\TranslatorInterface;
-use Twig\Extension\AbstractExtension;
-use Twig\TwigFunction;
 
 /**
  * @author Mathieu Ducrot <mathieu.ducrot@smartbooster.io>
  */
-class HistoryExtension extends AbstractExtension
+class HistoryExtension
 {
     private TranslatorInterface $translator;
 
-    public function getFunctions(): array
-    {
-        return [
-            new TwigFunction('history_get_row_icon_name', $this->getRowIconName(...)),
-            new TwigFunction('history_get_row_icon_class', $this->getRowIconClass(...)),
-            new TwigFunction('history_get_row_icon_prefix', $this->getRowIconPrefix(...)),
-            new TwigFunction('history_get_row_title', $this->getRowTitle(...)),
-        ];
-    }
-
+    #[AsTwigFunction(name: 'history_get_row_icon_name')]
     public function getRowIconName(array $row): ?string
     {
         if (isset($row['success'])) {
@@ -44,6 +34,7 @@ class HistoryExtension extends AbstractExtension
         };
     }
 
+    #[AsTwigFunction(name: 'history_get_row_icon_class')]
     public function getRowIconClass(array $row): string
     {
         if (isset($row['success'])) {
@@ -61,6 +52,7 @@ class HistoryExtension extends AbstractExtension
         };
     }
 
+    #[AsTwigFunction(name: 'history_get_row_icon_prefix')]
     public function getRowIconPrefix(array $row): ?string
     {
         if (!isset($row['code'])) {
@@ -74,6 +66,7 @@ class HistoryExtension extends AbstractExtension
         };
     }
 
+    #[AsTwigFunction(name: 'history_get_row_title')]
     public function getRowTitle(array $row, string $domain = 'messages'): ?string
     {
         $codeTitle = $this->translator->trans('history.' . ($row['code'] ?? null), [], $domain);

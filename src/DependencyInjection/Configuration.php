@@ -53,7 +53,7 @@ class Configuration implements ConfigurationInterface
 
     private function getParametersNode(): ArrayNodeDefinition
     {
-        return (new TreeBuilder('parameters'))->getRootNode()
+        return new TreeBuilder('parameters')->getRootNode()
             ->requiresAtLeastOneElement()
             ->useAttributeAsKey('name')
             ->arrayPrototype()

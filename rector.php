@@ -27,11 +27,11 @@ return RectorConfig::configure()
 //        symfonyCodeQuality: true,
 //        symfonyConfigs: true,
 //    )
-//    ->withComposerBased(
-//        doctrine: true,
-//        phpunit: true,
-//        symfony: true,
-//    )
+    ->withComposerBased(
+        doctrine: true,
+        phpunit: true,
+        symfony: true,
+    )
     ->withImportNames(
         importShortClasses: false,
     )

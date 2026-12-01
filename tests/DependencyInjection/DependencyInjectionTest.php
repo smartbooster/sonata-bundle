@@ -40,7 +40,7 @@ class DependencyInjectionTest extends TestCase
 
         $loader = new YamlFileLoader($this->container, new FileLocator(__DIR__ . '/../fixtures/config/'));
         $loader->load($resource . ".yml");
-        $this->container->compile();
+        $this->container->compile(true);
     }
 
     public static function invalidConfigurationProvider(): array
@@ -62,7 +62,7 @@ class DependencyInjectionTest extends TestCase
     {
         $loader = new YamlFileLoader($this->container, new FileLocator(__DIR__ . '/../fixtures/config/'));
         $loader->load($resource . ".yml");
-        $this->container->compile();
+        $this->container->compile(true);
         // This assertion is already true with the setUp but it valid the fact that the container did compile with the given configuration
         $this->assertNotNull($this->container->getExtension("smart_sonata")); // @phpstan-ignore-line
     }
