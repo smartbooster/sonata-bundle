@@ -2,9 +2,9 @@
 
 namespace Smart\SonataBundle\Security\EventSubscriber;
 
+use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Smart\CoreBundle\EventListener\HistoryDoctrineListener;
 use Smart\SonataBundle\Security\LastLoginInterface;
-use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 use Symfony\Component\HttpFoundation\Session\Session;
 use Symfony\Component\Security\Http\Event\InteractiveLoginEvent;
 use Symfony\Component\Security\Http\Event\SwitchUserEvent;
@@ -15,39 +15,13 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 /**
  * @author Mathieu Ducrot <mathieu.ducrot@smartbooster.io>
  */
-class SecuritySubscriber implements EventSubscriberInterface
+class SecuritySubscriber
 {
-    /**
-     * @var LastLoginProcessor
-     */
-    private $lastLoginProcessor;
-
-    /**
-     * @var TranslatorInterface
-     */
-    private $translator;
-
-    private HistoryDoctrineListener $historyListener;
-
     /**
      * @param LastLoginProcessor $lastLoginProcessor
      */
-    public function __construct(LastLoginProcessor $lastLoginProcessor, TranslatorInterface $translator, HistoryDoctrineListener $historyListener)
+    public function __construct(private readonly LastLoginProcessor $lastLoginProcessor, private readonly TranslatorInterface $translator, private readonly HistoryDoctrineListener $historyListener)
     {
-        $this->lastLoginProcessor = $lastLoginProcessor;
-        $this->translator = $translator;
-        $this->historyListener = $historyListener;
-    }
-
-    /**
-     * @inheritDoc
-     */
-    public static function getSubscribedEvents(): array
-    {
-        return [
-            SecurityEvents::SWITCH_USER => 'onSwitchUser',
-            SecurityEvents::INTERACTIVE_LOGIN => 'onInteractiveLogin',
-        ];
     }
 
     /**
@@ -55,6 +29,7 @@ class SecuritySubscriber implements EventSubscriberInterface
      *
      * @return void
      */
+    #[AsEventListener(event: SecurityEvents::INTERACTIVE_LOGIN)]
     public function onInteractiveLogin(InteractiveLoginEvent $event)
     {
         $token = $event->getAuthenticationToken();
@@ -79,6 +54,7 @@ class SecuritySubscriber implements EventSubscriberInterface
      *
      * @return void
      */
+    #[AsEventListener(event: SecurityEvents::SWITCH_USER)]
     public function onSwitchUser(SwitchUserEvent $event)
     {
         /** @var Session $session */

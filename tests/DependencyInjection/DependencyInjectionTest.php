@@ -3,6 +3,7 @@
 namespace Smart\SonataBundle\Tests\DependencyInjection;
 
 use Doctrine\ORM\EntityManagerInterface;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Sentry\ClientInterface;
 use Smart\SonataBundle\SmartSonataBundle;
@@ -25,15 +26,13 @@ class DependencyInjectionTest extends TestCase
     {
         $bundle = new SmartSonataBundle();
         $this->container = new ContainerBuilder();
-        $this->container->setDefinition('Doctrine\ORM\EntityManagerInterface', new Definition(EntityManagerInterface::class));
-        $this->container->setDefinition('Sentry\ClientInterface', new Definition(ClientInterface::class));
+        $this->container->setDefinition(EntityManagerInterface::class, new Definition(EntityManagerInterface::class));
+        $this->container->setDefinition(ClientInterface::class, new Definition(ClientInterface::class));
         $this->container->registerExtension($bundle->getContainerExtension());
         $bundle->build($this->container);
     }
 
-    /**
-     * @dataProvider invalidConfigurationProvider
-     */
+    #[DataProvider('invalidConfigurationProvider')]
     public function testInvalidConfigurationParsing(string $resource, string $message): void
     {
         $this->expectException(InvalidConfigurationException::class);
@@ -41,7 +40,7 @@ class DependencyInjectionTest extends TestCase
 
         $loader = new YamlFileLoader($this->container, new FileLocator(__DIR__ . '/../fixtures/config/'));
         $loader->load($resource . ".yml");
-        $this->container->compile();
+        $this->container->compile(true);
     }
 
     public static function invalidConfigurationProvider(): array
@@ -58,14 +57,12 @@ class DependencyInjectionTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider configurationProvider
-     */
+    #[DataProvider('configurationProvider')]
     public function testValidConfigurationParsing(string $resource): void
     {
         $loader = new YamlFileLoader($this->container, new FileLocator(__DIR__ . '/../fixtures/config/'));
         $loader->load($resource . ".yml");
-        $this->container->compile();
+        $this->container->compile(true);
         // This assertion is already true with the setUp but it valid the fact that the container did compile with the given configuration
         $this->assertNotNull($this->container->getExtension("smart_sonata")); // @phpstan-ignore-line
     }

@@ -7,22 +7,20 @@ namespace Smart\SonataBundle\Mailer;
  */
 class TemplatedEmail extends \Symfony\Bridge\Twig\Mime\TemplatedEmail
 {
-    /** @var string Unique email identifier */
-    private string $code;
-
     /** @var mixed[] Used for subject parameters translation in AbstractMailer */
     private array $subjectParameters = [];
 
-    public function __construct(string $code, ?string $locale = null)
+    /**
+     * @param string $code Unique email identifier
+     */
+    public function __construct(private string $code, ?string $locale = null)
     {
         parent::__construct();
-
-        $this->code = $code;
-        $this->subject("$code.subject");
+        $this->subject("{$this->code}.subject");
         $this->htmlTemplate(sprintf(
             "email/%s%s.html.twig",
             $locale != null ? "$locale/" : '',
-            str_replace('.', '/', $code)
+            str_replace('.', '/', $this->code)
         ));
     }
 

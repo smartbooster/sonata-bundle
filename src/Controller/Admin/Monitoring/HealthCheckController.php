@@ -280,18 +280,16 @@ class HealthCheckController extends AbstractController
         });
 
         return [
-            'severityCount' => array_map(function ($count, $severityValue) {
-                return [
-                    'count' => $count,
-                    'prefix' => $this->translator->trans('monitoring.severity_scale.' . $severityValue),
-                    'class' => match ($severityValue) {
-                        'critical' => 'bg-danger',
-                        'high' => 'bg-warning',
-                        'medium', 'moderate' => 'bg-yellow-400 text-gray-900',
-                        default => 'bg-info',
-                    },
-                ];
-            }, $severityCount, array_keys($severityCount)),
+            'severityCount' => array_map(fn($count, $severityValue) => [
+                'count' => $count,
+                'prefix' => $this->translator->trans('monitoring.severity_scale.' . $severityValue),
+                'class' => match ($severityValue) {
+                    'critical' => 'bg-danger',
+                    'high' => 'bg-warning',
+                    'medium', 'moderate' => 'bg-yellow-400 text-gray-900',
+                    default => 'bg-info',
+                },
+            ], $severityCount, array_keys($severityCount)),
             'details' => $vulnerabilities,
         ];
     }

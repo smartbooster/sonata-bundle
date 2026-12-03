@@ -25,17 +25,15 @@ use Yokai\EnumBundle\Form\Type\EnumType;
  */
 class ParameterAdmin extends AbstractAdmin
 {
-    private ParameterTypeEnum $typeEnum;
     public ?string $showHistoryTemplate = '@SmartSonata/admin/parameter_admin/show_history_field.html.twig';
 
     public function __construct(
         string $code,
         ?string $class,
         string $baseControllerName,
-        ParameterTypeEnum $typeEnum,
+        private readonly ParameterTypeEnum $typeEnum,
     ) {
         parent::__construct($code, $class, $baseControllerName);
-        $this->typeEnum = $typeEnum;
     }
 
     protected function configureRoutes(RouteCollectionInterface $collection): void
@@ -166,7 +164,7 @@ class ParameterAdmin extends AbstractAdmin
                 $valueOptions['scale'] = 0;
             }
         } elseif ($parameter->isEmailType()) {
-            // MDT Should be converted with Assert\When for when we drop support for SF 5.4
+            // MDT NTH : Should be converted with Assert\When
             $valueOptions['constraints'] = [new Email()];
         }
         $form->add('value', $valueType, [

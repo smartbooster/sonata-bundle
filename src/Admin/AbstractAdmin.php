@@ -2,7 +2,6 @@
 
 namespace Smart\SonataBundle\Admin;
 
-use Sonata\AdminBundle\Admin\AdminInterface;
 use Sonata\AdminBundle\Route\RouteCollectionInterface;
 use Sonata\Form\Validator\Constraints\InlineConstraint;
 use Sonata\Form\Validator\ErrorElement;
@@ -74,6 +73,11 @@ abstract class AbstractAdmin extends \Sonata\AdminBundle\Admin\AbstractAdmin imp
      */
     protected function get($id)
     {
+        trigger_error(
+            'Since smartbooster/sonata-bundle 3.0: Method "' . __METHOD__ . '()" is deprecated, inject the service via the constructor instead.',
+            E_USER_DEPRECATED
+        );
+
         return $this->container->get($id);
     }
 

@@ -39,29 +39,10 @@ class AbstractSecurityController extends AbstractController
      * @var string
      */
     protected $context;
-    protected TokenManagerInterface $tokenManager;
-    protected BaseMailer $mailer;
-
-    protected TranslatorInterface $translator;
     protected UserProviderInterface $userProvider;
-    protected UserPasswordHasherInterface $hasher;
-    protected TemplateRegistry $templateRegistry;
-    protected EntityManagerInterface $entityManager;
 
-    public function __construct(
-        TokenManagerInterface $tokenManager,
-        BaseMailer $mailer,
-        TranslatorInterface $translator,
-        UserPasswordHasherInterface $hasher,
-        TemplateRegistry $templateRegistry,
-        EntityManagerInterface $entityManager
-    ) {
-        $this->tokenManager = $tokenManager;
-        $this->mailer = $mailer;
-        $this->translator = $translator;
-        $this->hasher = $hasher;
-        $this->templateRegistry = $templateRegistry;
-        $this->entityManager = $entityManager;
+    public function __construct(protected TokenManagerInterface $tokenManager, protected BaseMailer $mailer, protected TranslatorInterface $translator, protected UserPasswordHasherInterface $hasher, protected TemplateRegistry $templateRegistry, protected EntityManagerInterface $entityManager)
+    {
     }
 
     /**
@@ -115,7 +96,7 @@ class AbstractSecurityController extends AbstractController
 
                 $this->addFlash('success', 'flash.forgot_password.success');
             }
-        } catch (UserNotFoundException $e) {
+        } catch (UserNotFoundException) {
             $this->addFlash('error', 'flash.forgot_password.unknown');
 
             return $this->redirectToRoute($this->context . '_security_forgot_password');
@@ -143,13 +124,13 @@ class AbstractSecurityController extends AbstractController
 
         try {
             $token = $this->tokenManager->get(Token::RESET_PASSWORD, $request->query->get('token'));
-        } catch (TokenNotFoundException $e) {
+        } catch (TokenNotFoundException) {
             $this->addFlash('error', 'flash.security.token_not_found');
             return $this->redirectToRoute($this->context . '_security_login_form');
-        } catch (TokenExpiredException $e) {
+        } catch (TokenExpiredException) {
             $this->addFlash('error', 'flash.security.token_expired');
             return $this->redirectToRoute($this->context . '_security_login_form');
-        } catch (TokenConsumedException $e) {
+        } catch (TokenConsumedException) {
             $this->addFlash('error', 'flash.security.token_used');
             return $this->redirectToRoute($this->context . '_security_login_form');
         }
@@ -178,7 +159,7 @@ class AbstractSecurityController extends AbstractController
                 $this->tokenManager->consume($token);
             }
             $this->addFlash('success', 'flash.reset_password.success');
-        } catch (\Exception $e) {
+        } catch (\Exception) {
             $this->addFlash('error', 'flash.reset_password.error');
         }
 
@@ -223,7 +204,7 @@ class AbstractSecurityController extends AbstractController
      *
      * @return string
      */
-    protected function translate($id, array $parameters = array(), $domain = null)
+    protected function translate($id, array $parameters = [], $domain = null)
     {
         return $this->translator->trans($id, $parameters, $domain);
     }

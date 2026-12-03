@@ -2,6 +2,7 @@
 
 namespace Smart\SonataBundle\Command;
 
+use Symfony\Component\Console\Attribute\AsCommand;
 use Smart\SonataBundle\Loader\ParameterLoader;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
@@ -12,22 +13,7 @@ use Symfony\Component\Console\Style\SymfonyStyle;
 /**
  * @author Mathieu Ducrot <mathieu.ducrot@smartbooster.io>
  */
-class ParameterLoadCommand extends Command
-{
-    private ParameterLoader $parameterLoader;
-
-    public function __construct(ParameterLoader $parameterLoader)
-    {
-        $this->parameterLoader = $parameterLoader;
-        parent::__construct();
-    }
-
-    protected function configure(): void
-    {
-        $this
-            ->setName('smart:parameter:load')
-            ->setDescription("Execute a loading of every parameters in the database.")
-            ->setHelp(<<<EOT
+#[AsCommand(name: 'smart:parameter:load', description: "Execute a loading of every parameters in the database.", help: <<<'TXT'
 The <info>%command.name%</info> command executes a loading of every parameters in the database:
 
     <info>%command.full_name%</info>
@@ -38,8 +24,17 @@ Detail behavior on load:
 - If a parameter is found in the database by his code, his help attribut will be updated but the value will remain the same.
 - If an existing parameter is not found in the configuration it will be deleted from the database.
 
-EOT
-            )
+TXT)]
+class ParameterLoadCommand extends Command
+{
+    public function __construct(private readonly ParameterLoader $parameterLoader)
+    {
+        parent::__construct();
+    }
+
+    protected function configure(): void
+    {
+        $this
             ->addOption('dry-run', null, InputOption::VALUE_NONE, "Simulates the result of the command without making any changes to the database")
         ;
     }
@@ -65,6 +60,6 @@ EOT
             $io->text("<info>The command has dry-run option, so no change was done in the database.</info>");
         }
 
-        return 0;
+        return Command::SUCCESS;
     }
 }

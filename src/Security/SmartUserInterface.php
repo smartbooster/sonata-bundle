@@ -2,15 +2,15 @@
 
 namespace Smart\SonataBundle\Security;
 
+use Smart\CoreBundle\Entity\MailableInterface;
+use Smart\CoreBundle\Entity\User\UserProfileInterface;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
 
 /**
  * Add methods for resetting password
- *
- * todo in v3 extends the MailableInterface and UserProfileInterface
  */
-interface SmartUserInterface extends PasswordAuthenticatedUserInterface, UserInterface
+interface SmartUserInterface extends PasswordAuthenticatedUserInterface, UserInterface, MailableInterface, UserProfileInterface
 {
     /**
      * Set the password used to authenticate the user.

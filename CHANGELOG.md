@@ -1,5 +1,42 @@
 CHANGELOG
 ===================
+## v3.0.0 - (2026-12-01)
+### Changed
+- Upgrade PHPUnit from 11.5 to **12.2** (`@dataProvider` annotations replaced by `#[DataProvider]` attributes in tests)
+- Test `config/packages/doctrine.yaml` made compliant with Doctrine ORM 3 (removed `auto_generate_proxy_classes` and the `when@test` DBAL `use_savepoints` config)
+- `LastLoginProcessor` now type-hints `Doctrine\ORM\EntityManagerInterface` instead of `Doctrine\ORM\EntityManager`
+- Remove the legacy Doctrine / Validator docblock annotations (`@ORM`, `@Assert`, `@SmartAssert`) from `Parameter`, `UserTrait` and `PasswordSafeableTrait`, only PHP attributes are kept
+- CI no longer restricts the Doctrine ORM version dynamically (`orm` matrix removed), `composer.json` already requires `doctrine/orm` `^3.0`
+- Apply Rector `withPhpSets()` (PHP 8.4) on `config`, `public`, `src` and `tests` : constructor property promotion with `readonly` (`ActionExtension`, `EncodePasswordExtension`, `ParameterAdmin`, `ParameterLoadCommand`, `AbstractSecurityController`, `UserProcessor`, `ParameterLoader`, `BaseMailer`, ...), typed class constants (`const int`), arrow functions / first-class callables, short array syntax, non-capturing `catch`, `Parameter` now implements `\Stringable`
+- Add `rector/rector` `^2.9` as a dev dependency and a `rector.php` config
+- Enable Rector `withComposerBased(doctrine, phpunit, symfony)` : `ParameterLoadCommand` now uses the `#[AsCommand]` attribute (name, description and help) and returns `Command::SUCCESS`, `SecuritySubscriber` now uses `#[AsEventListener]` instead of `EventSubscriberInterface`, `FormatExtension` and `HistoryExtension` now use `#[AsTwigFunction]` instead of extending `AbstractExtension` (their services are now `autoconfigure: true` instead of manually tagged), `Configuration` drops the extra parentheses around `new TreeBuilder(...)` (PHP 8.4), tests call `ContainerBuilder::compile(true)`
+- `SmartSonataExtension::load()` and `prepend()` now declare a `void` return type
+- Add `symfony/dependency-injection` and `symfony/config` `^7.4` as explicit requirements in `composer.json`
+
+### Deprecated
+- `Admin\AbstractAdmin::get()` now triggers an `E_USER_DEPRECATED`, inject your services via the constructor instead (removal planned in 4.0)
+
+### BC BREAK
+- `Security\SmartUserInterface` now extends `Smart\CoreBundle\Entity\MailableInterface` and `Smart\CoreBundle\Entity\User\UserProfileInterface`, your User entity must implement their methods, see [UPGRADE-3.0.md](UPGRADE-3.0.md#security)
+- Minimum PHP version raised from 8.1 to **8.4**
+- Minimum Symfony version raised from 5.4 / 6.4 to **7.4**, `composer.json` now requires `^7.4` for every `symfony/*` package
+- Remove deprecated history and batch elements, see [UPGRADE-3.0.md](UPGRADE-3.0.md#entity)
+  - `Entity\Log\BatchLog`, `Admin\BatchLogAdmin`, `Repository\Log\BatchLogRepository` and `Logger\BatchLogger`, use `Smart\CoreBundle\Entity\ProcessTrait` / `ProcessInterface` and `Smart\CoreBundle\Monitor\ProcessMonitor` instead
+  - `Entity\Log\HistorizableInterface`, `Entity\Log\HistorizableTrait` and `Logger\HistoryLogger`, use the `Smart\CoreBundle` equivalents instead
+  - `templates/admin/base_field/timeline_history_field.html.twig` and `templates/admin/parameter_admin/timeline_history_field.html.twig`, use `show_history_field.html.twig` instead
+- Dropped compatibility with older dependencies versions, see [UPGRADE-3.0.md](UPGRADE-3.0.md#requirements)
+  - `sonata-project/intl-bundle` `^3.0` (was `^2.12 || ^3.0`)
+  - `symfony/webpack-encore-bundle` `^2.0` (was `^1.15 || ^2.0`)
+  - `vich/uploader-bundle` `^2.3` (was `^1.19 || ^2.3`)
+  - `yokai/enum-bundle` `^5.0` (was `^4.1 || ^5.0`)
+- The `batch_log` table has no more entity (`BatchLog` removed), generate a migration to drop it if you don't use it anymore, see [UPGRADE-3.0.md](UPGRADE-3.0.md#entity)
+- Doctrine ORM 2 is no longer supported, `composer.json` now requires `doctrine/orm` `^3.0` and `doctrine/dbal` `^4.0`
+- The `MYSQL_ADDON_VERSION` env variable (and the `mysql_addon_version` parameter) is no longer supported by the `HealthCheckController`, use `MYSQL_VERSION` instead, see [UPGRADE-3.0.md](UPGRADE-3.0.md#requirements)
+- Upgrade from Tailwind CSS 3 to **Tailwind CSS 4**, see [UPGRADE-3.0.md](UPGRADE-3.0.md#front--tailwind) and [docs/tailwind.md](docs/tailwind.md)
+  - `assets/styles/_tailwind.scss` and the `.sb-documentation` part of `_documentation.scss` moved to `assets/styles/sb-tailwind.css`, to be imported from your `tailwind.css`
+  - Tailwind utilities renamed in templates (`shadow-sm`, `rounded-sm`, `text-xs!`, `lg:block!`, ...)
+  - `standard_layout.html.twig` and `empty_layout.html.twig` now load `build/admin/tailwind.css` after `build/admin/main.css`, declare the `admin/tailwind` Encore entry (`.addStyleEntry('admin/tailwind', './assets/admin/styles/tailwind.css')`) otherwise it results in a 404
+
 ## v2.14.0 - (2026-10-16)
 ### Changed
 - `HealthCheckController::getJsVulnerabilities` switch front package manager to audit javacscript CVE from yarn to npm.

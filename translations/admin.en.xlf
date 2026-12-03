@@ -46,10 +46,6 @@
                 <source>dashboard.label_parameter</source>
                 <target>Parameters</target>
             </trans-unit>
-            <trans-unit id="dashboard.label_batch_log">
-                <source>dashboard.label_batch_log</source>
-                <target>Batch log</target>
-            </trans-unit>
             <trans-unit id="dashboard.label_documentation_projet">
                 <source>dashboard.label_documentation_projet</source>
                 <target>Project documentation</target>
@@ -73,10 +69,6 @@
             <trans-unit id="breadcrumb.link_parameter_create">
                 <source>breadcrumb.link_parameter_create</source>
                 <target>Creating a parameter</target>
-            </trans-unit>
-            <trans-unit id="breadcrumb.link_batch_log_list">
-                <source>breadcrumb.link_batch_log_list</source>
-                <target>Logs list</target>
             </trans-unit>
             <trans-unit id="breadcrumb.link_cron_list">
                 <source>breadcrumb.link_cron_list</source>

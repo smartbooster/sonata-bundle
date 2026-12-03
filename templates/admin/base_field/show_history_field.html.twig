@@ -82,7 +82,7 @@
                     </div>
                     <!-- Partie droite : date + changement de status -->
                     <div class="grow">
-                        <div class="text-gray-500 !text-xs !mb-0.5 flex justify-end">
+                        <div class="text-gray-500 text-xs! mb-0.5! flex justify-end">
                             {% if row.status_code is defined and row.status_code is not null %}
                                 <div class="mr-2">
                                     {% include '@SmartSonata/admin/base_field/api_call_status_code.html.twig' with {value: row.status_code} %}
@@ -128,7 +128,7 @@
                     <div class="text-sm text-gray-500">
                         <div>
                             <b>{{ 'label.email_status_last'|trans }} :&nbsp;</b>
-                            <span class="rounded bg-info text-white p-1 text-xs">{{ ('enum.email_status.' ~ row.email_last_status)|trans({}, 'messages') }}</span>
+                            <span class="rounded-sm bg-info text-white p-1 text-xs">{{ ('enum.email_status.' ~ row.email_last_status)|trans({}, 'messages') }}</span>
                             <span class="text-xs">le {{ row.email_last_status_at|date(constant('Smart\\CoreBundle\\Formatter\\PhpFormatter::DATETIME_FR')) }}</span>
                         </div>
                         {% if row.email_status_history is defined and row.email_status_history|length > 1 %}
@@ -137,7 +137,7 @@
                                 <ul class="list-disc list-inside mb-0 pl-2">
                                     {% for status_history in row.email_status_history %}
                                         <li class="text-xs mt-2">
-                                            <span class="rounded bg-info text-white p-1">{{ ('enum.email_status.' ~ status_history.status)|trans({}, 'messages') }}</span>
+                                            <span class="rounded-sm bg-info text-white p-1">{{ ('enum.email_status.' ~ status_history.status)|trans({}, 'messages') }}</span>
                                             <span>le {{ status_history.status_at|date(constant('Smart\\CoreBundle\\Formatter\\PhpFormatter::DATETIME_FR')) }}</span>
                                         </li>
                                     {% endfor %}

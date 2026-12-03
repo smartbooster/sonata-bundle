@@ -13,29 +13,34 @@
     }
   ],
   "require": {
-    "php": "^8.1",
+    "php": "^8.4",
     "sonata-project/doctrine-orm-admin-bundle": "^4.2",
-    "sonata-project/intl-bundle": "^2.12 || ^3.0",
-    "symfony/webpack-encore-bundle": "^1.15 || ^2.0",
-    "symfony/mailer": "^5.4 || ^6.4 || ^7.4",
-    "symfony/process": "^5.4 || ^6.4 || ^7.4",
-    "symfony/property-info": "^5.4 || ^6.4 || ^7.4",
-    "symfony/security-http": "^5.4 || ^6.4 || ^7.4",
-    "symfony/security-core": "^5.4 || ^6.4 || ^7.4",
-    "symfony/expression-language": "^5.4 || ^6.0 || ^7.4",
+    "sonata-project/intl-bundle": "^3.0",
+    "symfony/webpack-encore-bundle": "^2.0",
+    "symfony/dependency-injection": "^7.4",
+    "symfony/config": "^7.4",
+    "symfony/mailer": "^7.4",
+    "symfony/process": "^7.4",
+    "symfony/property-info": "^7.4",
+    "symfony/security-http": "^7.4",
+    "symfony/security-core": "^7.4",
+    "symfony/expression-language": "^7.4",
     "yokai/security-token-bundle": "^3.3",
     "smartbooster/core-bundle": "^1.16.0",
-    "vich/uploader-bundle": "^1.19 || ^2.3",
-    "yokai/enum-bundle": "^4.1 || ^5.0"
+    "vich/uploader-bundle": "^2.3",
+    "yokai/enum-bundle": "^5.0",
+    "doctrine/orm": "^3.0",
+    "doctrine/dbal": "^4.0"
   },
   "require-dev": {
     "smartbooster/standard-bundle": "^1.0",
     "symfony/flex": "^2",
-    "symfony/phpunit-bridge": "^5.4|^6.2|^7.0",
-    "symfony/runtime": "^5.4|^6.22|^7.4",
-    "symfony/twig-bundle": "^5.4|^6.22|^7.4",
-    "symfony/browser-kit": "^5.4|^6.2|^7.4",
-    "symfony/var-exporter": "^5.4|^6.2|^7.4"
+    "symfony/phpunit-bridge": "^7.4",
+    "symfony/runtime": "^7.4",
+    "symfony/twig-bundle": "^7.4",
+    "symfony/browser-kit": "^7.4",
+    "symfony/var-exporter": "^7.4",
+    "rector/rector": "^2.9"
   },
   "autoload": {
     "psr-4": {
@@ -49,7 +54,7 @@
   },
   "extra": {
     "branch-alias": {
-      "dev-master": "2.1.x-dev"
+      "dev-master": "3.0.x-dev"
     },
     "symfony": {
       "endpoint": ["https://api.github.com/repos/smartbooster/standard-bundle/contents/recipes.json"]

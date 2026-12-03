@@ -1,16 +1,4 @@
-parameters:
-  mysql_addon_version: '%env(MYSQL_ADDON_VERSION)%'
-
 services:
-  # Admin
-  admin.batch_log:
-    class: Smart\SonataBundle\Admin\BatchLogAdmin
-    arguments:
-      - ~
-      - Smart\SonataBundle\Entity\Log\BatchLog
-      - ~
-    tags:
-      - {name: sonata.admin, manager_type: orm, label: dashboard.label_batch_log}
   admin.parameter:
     class: Smart\SonataBundle\Admin\ParameterAdmin
     arguments:
@@ -102,8 +90,7 @@ services:
       -   setCurrentVersions:
           - php: '%env(PHP_VERSION)%'
             node: '%env(NODE_VERSION)%'
-           # fallback to MYSQL_ADDON_VERSION if MYSQL_VERSION is not set, for backward compatibility
-            mysql: '%env(default:mysql_addon_version:MYSQL_VERSION)%'
+            mysql: '%env(MYSQL_VERSION)%'
       -   setProjectDir: [ '%kernel.project_dir%' ]
       -   setSecurity: [ '@Symfony\Bundle\SecurityBundle\Security' ]
       -   setTranslator: [ '@translator' ]
@@ -138,25 +125,6 @@ services:
   Smart\SonataBundle\Loader\ParameterLoader:
     public: false
     alias: smart_sonata.parameter_loader
-
-  # Logger
-  smart_sonata.batch_logger:
-    class: Smart\SonataBundle\Logger\BatchLogger
-    public: true
-    arguments:
-      - '@Doctrine\ORM\EntityManagerInterface'
-      - '@Sentry\ClientInterface'
-  Smart\SonataBundle\Logger\BatchLogger:
-    public: false
-    alias: smart_sonata.batch_logger
-  smart_sonata.history_logger:
-    class: Smart\SonataBundle\Logger\HistoryLogger
-    public: true
-    arguments:
-      - '@Doctrine\ORM\EntityManagerInterface'
-  Smart\SonataBundle\Logger\HistoryLogger:
-    public: false
-    alias: smart_sonata.history_logger
 
   # Mailer
   Smart\SonataBundle\Mailer\BaseMailer:
@@ -195,8 +163,7 @@ services:
       - '@security.processor.last_login'
       - '@translator'
       - '@Smart\CoreBundle\EventListener\HistoryDoctrineListener'
-    tags:
-      - { name: kernel.event_subscriber }
+    autoconfigure: true # register the #[AsEventListener] attributes
   Smart\SonataBundle\Security\Handler\SmartSecurityHandler:
     arguments:
       - '@sonata.admin.security.handler.role'
@@ -207,8 +174,8 @@ services:
 
   # Twig
   Smart\SonataBundle\Twig\Extension\FormatExtension:
-    tags: [ 'twig.extension' ]
+    autoconfigure: true # register the #[AsTwigFunction] attributes
   Smart\SonataBundle\Twig\Extension\HistoryExtension:
     calls:
       - setTranslator: [ '@translator' ]
-    tags: ['twig.extension']
+    autoconfigure: true # register the #[AsTwigFunction] attributes

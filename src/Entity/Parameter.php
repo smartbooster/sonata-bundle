@@ -2,6 +2,7 @@
 
 namespace Smart\SonataBundle\Entity;
 
+use Smart\SonataBundle\Repository\ParameterRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Smart\CoreBundle\Entity\Log\HistorizableTrait;
@@ -13,54 +14,32 @@ use Symfony\Component\Validator\Constraints as Assert;
 
 /**
  * @author Mathieu Ducrot <mathieu.ducrot@smartbooster.io>
- *
- * @ORM\Table(name="smart_parameter")
- * @ORM\Entity(repositoryClass="Smart\SonataBundle\Repository\ParameterRepository")
  */
 #[ORM\Table(name: "smart_parameter")]
-#[ORM\Entity(repositoryClass: "Smart\SonataBundle\Repository\ParameterRepository")]
-class Parameter implements ParameterInterface
+#[ORM\Entity(repositoryClass: ParameterRepository::class)]
+class Parameter implements ParameterInterface, \Stringable
 {
     use HistorizableTrait;
 
-    /**
-     * @ORM\Id
-     * @ORM\GeneratedValue
-     * @ORM\Column
-     */
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
     private ?int $id = null;
 
-    /**
-     * @ORM\Column(name="code", unique=true, nullable=false)
-     */
     #[ORM\Column(name: "code", unique: true, nullable: false)]
     private string $code;
 
-    /**
-     * @ORM\Column(name="value", type="text", nullable=false)
-     */
     #[ORM\Column(name: "value", type: Types::TEXT, nullable: false)]
     private string|bool|null $value = null; // @phpstan-ignore-line
 
-    /**
-     * @ORM\Column(name="help", type="text", nullable=true)
-     */
     #[ORM\Column(name: "help", type: Types::TEXT, nullable: true)]
     private ?string $help = null;
 
-    /**
-     * @ORM\Column(length=15, nullable=false, options={"default"="text"})
-     */
     #[ORM\Column(length: 15, nullable: false, options: ['default' => 'text'])]
     private string $type = ParameterTypeEnum::TEXT;
 
     /**
      * MDT We don't need to set the start/end delimiter when setting the regex, it is automatically added when the validate callback is triggered
-     * @ORM\Column(length=100, nullable=true)
-     * @Assert\Length(max=100)
      */
     #[ORM\Column(length: 100, nullable: true)]
     #[Assert\Length(max: 100)]
@@ -68,12 +47,11 @@ class Parameter implements ParameterInterface
 
     /**
      * @param mixed $payload
-     * @Assert\Callback
      */
     #[Assert\Callback]
     public function validate(ExecutionContextInterface $context, $payload): void
     {
-        // MDT Should be converted with Assert\When for when we drop support for SF 5.4
+        // MDT NTH :Should be converted with Assert\When.
         if (!$this->isBooleanType() && $this->getValue() === null || $this->getValue() === '') {
             $context->buildViolation("This value should not be blank.")
                 ->atPath('value')
@@ -101,7 +79,7 @@ class Parameter implements ParameterInterface
         }
     }
 
-    public function __toString()
+    public function __toString(): string
     {
         return $this->getCode();
     }

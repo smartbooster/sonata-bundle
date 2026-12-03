@@ -12,16 +12,10 @@ use Sonata\AdminBundle\FieldDescription\FieldDescriptionInterface;
 class ActionExtension extends AbstractAdminExtension
 {
     /**
-     * @var string
-     */
-    private $action;
-
-    /**
      * @param string $action
      */
-    public function __construct(string $action)
+    public function __construct(private readonly string $action)
     {
-        $this->action = $action;
     }
 
     /**

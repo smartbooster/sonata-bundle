@@ -2,9 +2,6 @@
 
 namespace Smart\SonataBundle\Tests\Loader;
 
-use Smart\SonataBundle\Entity\Parameter;
-use Smart\SonataBundle\Loader\ParameterLoader;
-use Smart\SonataBundle\Repository\ParameterRepository;
 use Smart\StandardBundle\AbstractWebTestCase;
 
 /**

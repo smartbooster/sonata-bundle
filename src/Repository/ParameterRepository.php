@@ -8,7 +8,7 @@ use Smart\SonataBundle\Entity\Parameter;
 /**
  * @author Mathieu Ducrot <mathieu.ducrot@smartbooster.io>
  *
- * @extends \Doctrine\ORM\EntityRepository<Parameter>
+ * @extends EntityRepository<Parameter>
  */
 class ParameterRepository extends EntityRepository
 {

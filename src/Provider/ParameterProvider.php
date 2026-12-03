@@ -12,12 +12,10 @@ use Smart\SonataBundle\Entity\ParameterInterface;
  */
 class ParameterProvider
 {
-    private EntityManagerInterface $entityManager;
     private array $parameters;
 
-    public function __construct(EntityManagerInterface $entityManager)
+    public function __construct(private readonly EntityManagerInterface $entityManager)
     {
-        $this->entityManager = $entityManager;
         $this->parameters = [];
     }
 

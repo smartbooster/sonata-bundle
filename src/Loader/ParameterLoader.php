@@ -11,9 +11,7 @@ use Smart\SonataBundle\Repository\ParameterRepository;
  */
 class ParameterLoader
 {
-    private const BATCH_SIZE = 20;
-
-    private EntityManagerInterface $entityManager;
+    private const int BATCH_SIZE = 20;
     private array $parameters = [];
     private array $logs = [
         "nb_updated" => 0,
@@ -23,9 +21,8 @@ class ParameterLoader
     ];
     private bool $dryRun = false;
 
-    public function __construct(EntityManagerInterface $entityManager)
+    public function __construct(private readonly EntityManagerInterface $entityManager)
     {
-        $this->entityManager = $entityManager;
     }
 
     public function addParameter(string $code, array $data): void
@@ -64,7 +61,7 @@ class ParameterLoader
                 $this->entityManager->clear();
                 $this->entityManager->getConnection()->commit();
             }
-        } catch (\Exception $e) {
+        } catch (\Exception) {
             if (false === $this->dryRun) {
                 $this->entityManager->getConnection()->rollBack();
             }

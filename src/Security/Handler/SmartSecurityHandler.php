@@ -13,11 +13,8 @@ use Sonata\AdminBundle\Security\Handler\SecurityHandlerInterface;
  */
 class SmartSecurityHandler implements SecurityHandlerInterface
 {
-    private SecurityHandlerInterface $defaultSecurityHandler;
-
-    public function __construct(SecurityHandlerInterface $defaultSecurityHandler)
+    public function __construct(private readonly SecurityHandlerInterface $defaultSecurityHandler)
     {
-        $this->defaultSecurityHandler = $defaultSecurityHandler;
     }
 
     public function isGranted(AdminInterface $admin, $attributes, ?object $object = null): bool

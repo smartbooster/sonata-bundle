@@ -12,13 +12,10 @@ use function Symfony\Component\String\u;
 
 final class RouteLoader extends Loader
 {
-    public const SMART_DOCUMENTATION_ROUTE_PREFIX = 'smart_sonata_documentation_md_';
+    public const string SMART_DOCUMENTATION_ROUTE_PREFIX = 'smart_sonata_documentation_md_';
 
-    private ?string $projectDir;
-
-    public function __construct(?string $projectDir = null)
+    public function __construct(private readonly ?string $projectDir = null)
     {
-        $this->projectDir = $projectDir;
         parent::__construct();
     }
 

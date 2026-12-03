@@ -2,12 +2,7 @@
 
 namespace Smart\SonataBundle\Tests\Command;
 
-use Doctrine\ORM\EntityManagerInterface;
-use Smart\SonataBundle\Command\ParameterLoadCommand;
-use Smart\SonataBundle\Entity\Parameter;
 use Smart\StandardBundle\AbstractWebTestCase;
-use Symfony\Bundle\FrameworkBundle\Console\Application;
-use Symfony\Component\Console\Tester\CommandTester;
 
 /**
  * @author Mathieu Ducrot <mathieu.ducrot@smartbooster.io>

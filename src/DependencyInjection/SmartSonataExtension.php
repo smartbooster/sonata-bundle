@@ -20,12 +20,10 @@ class SmartSonataExtension extends Extension implements PrependExtensionInterfac
     /**
      * @param array<array<mixed>> $configs
      * @param ContainerBuilder $container
-     *
-     * @return void
      */
-    public function load(array $configs, ContainerBuilder $container)
+    public function load(array $configs, ContainerBuilder $container): void
     {
-        // todo check to use logical paths instead https://symfony.com/doc/5.4/bundles/best_practices.html#resources
+        // nth check to use logical paths instead https://symfony.com/doc/7.4/bundles/best_practices.html#resources
         $loader = new YamlFileLoader($container, new FileLocator(__DIR__ . '/../../config'));
         $loader->load('services.yaml');
 
@@ -55,9 +53,8 @@ class SmartSonataExtension extends Extension implements PrependExtensionInterfac
     /**
      * @param ContainerBuilder $container
      * @throws \Exception
-     * @return void
      */
-    public function prepend(ContainerBuilder $container)
+    public function prepend(ContainerBuilder $container): void
     {
         $config = Yaml::parse((string) file_get_contents(__DIR__ . '/../../config/bundle_prepend_config.yml'));
 
@@ -66,10 +63,10 @@ class SmartSonataExtension extends Extension implements PrependExtensionInterfac
         }
 
         // Override bundle template from another bundle in Symfony 4/5 https://stackoverflow.com/a/52693472
-        $container->prependExtensionConfig('twig', array(
-            'paths' => array(
+        $container->prependExtensionConfig('twig', [
+            'paths' => [
                 '%kernel.project_dir%/vendor/smartbooster/sonata-bundle/src/Resources/SmartSonataBundle/views' => 'SmartSonata',
-            ),
-        ));
+            ],
+        ]);
     }
 }
